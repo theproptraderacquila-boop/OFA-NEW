@@ -14,23 +14,25 @@
 - [x] Create PROGRESS.md in 	heproptraderacquila-boop/OFA-NEW
 
 ### Phase 1: Solution Scaffolding
-- [ ] Set up local OFA-NEW git/solution folder (OFA.Protocol, OFA.Bridge.NT8, OFA.Core, OFA.Desktop, OFA.Tests)
-- [ ] Verify clean build of empty solution
+- [x] Set up local OFA-NEW solution (OFA.Protocol, OFA.Bridge.NT8, OFA.Core, OFA.Desktop, OFA.Tests)
+- [x] Verify clean dotnet build & dotnet test
 
 ### Phase 2: NinjaTrader 8 Bridge (OFA.Bridge.NT8)
-- [ ] Implement AddOnBase + localhost WebSocket server
-- [ ] Stream Level 1 ticks, Level 2 DOM depth, and historical BarsRequest
-- [ ] Implement order routing & multi-account execution events
+- [x] Implement OfaBridgeAddOn (AddOnBase) + LocalWebSocketServer (ws://127.0.0.1:18820/ofa-bridge/)
+- [x] Stream Level 1 ticks, Level 2 DOM depth (MarketDepth<MarketDepthRow>), and historical BarsRequest
+- [x] Implement AccountBridge & OrderRouter (submit/modify/cancel/flatten)
 
 ### Phase 3: Core Order Flow Engine & OFA Bar Types (OFA.Core)
-- [ ] Tick-to-bar & Bid x Ask footprint aggregator (POC, VAH/VAL, Delta, CVD, imbalances)
-- [ ] Bar types (Time 1-9, Tick, Volume, Range, Renko/UniRenko, Reversal P&F, Probe & Rotation)
-- [ ] Level 2 heatmap history buffer & Volume Profile engine
+- [x] Tick-to-bar & Bid x Ask footprint aggregator (POC, VAH/VAL, Delta, CVD, imbalances)
+- [x] Bar types (Time 1-9, Tick, Volume, Range, Renko/UniRenko, Reversal P&F, Probe & Rotation)
+- [x] Level 2 heatmap history buffer & Volume Profile engine
+- [x] OFA configurable settings (OfaChartSettings) & detectors
 
-### Phase 4: Unified GPU Chart & Drawing Tools (OFA.Desktop)
+### Phase 4: Unified GPU Chart & Drawing Tools (OFA.Desktop) — In Progress
 - [ ] SkiaSharp GPU chart with zoom-to-footprint transitions
 - [ ] Level 2 Heatmap layer (Slate/Thermal/Arctic palettes)
 - [ ] Drawing tools (Magnet, 50%, R:R Lines, Bar Volume Profile box) + hotkeys (S, D, Q)
+- [ ] Searchable Chart & OFA Settings dialog
 
 ### Phase 5: OFA-Style Indicators, Smart DOM & Tape
 - [ ] Cumulative Delta, Delta Wave, Wave Volume, Alert Histograms, VWAP, Absorption/Iceberg markers
@@ -45,4 +47,4 @@
 ---
 
 ## Running Log
-- **2026-12-31:** Initialized PROGRESS.md and locked in clean-room architecture (NT8 Bridge + WPF/SkiaSharp Desktop + Level 2 + OFA-style tools).
+- **2026-12-31:** Completed Phase 1 (solution scaffold), Phase 2 (OFA.Protocol + OFA.Bridge.NT8), and Phase 3 (OFA.Core models, aggregators, imbalance/profile calculators, L2 heatmap buffer, and OfaChartSettings). Starting Phase 4 (OFA.Desktop).
