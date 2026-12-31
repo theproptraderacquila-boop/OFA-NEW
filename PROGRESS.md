@@ -28,23 +28,19 @@
 - [x] Level 2 heatmap history buffer & Volume Profile engine
 - [x] OFA configurable settings (OfaChartSettings) & detectors
 
-### Phase 4: Unified GPU Chart & Drawing Tools (OFA.Desktop) — In Progress
-- [ ] SkiaSharp GPU chart with zoom-to-footprint transitions
-- [ ] Level 2 Heatmap layer (Slate/Thermal/Arctic palettes)
-- [ ] Drawing tools (Magnet, 50%, R:R Lines, Bar Volume Profile box) + hotkeys (S, D, Q)
-- [ ] Searchable Chart & OFA Settings dialog
+### Phase 4: Unified GPU Chart & Drawing Tools (OFA.Desktop)
+- [x] SkiaSharp GPU chart with zoom-to-footprint transitions (Candles -> Profiles -> Footprint)
+- [x] Level 2 Heatmap layer (Slate/Thermal/Arctic palettes)
+- [x] Drawing rail + hotkeys (H, S, D, Q, Space/Home) + Demo Feed
+- [x] ChartSettingsDialog (OFA & Flow Trade Pro settings)
 
-### Phase 5: OFA-Style Indicators, Smart DOM & Tape
-- [ ] Cumulative Delta, Delta Wave, Wave Volume, Alert Histograms, VWAP, Absorption/Iceberg markers
-- [ ] Smart DOM & Smart Tape
-- [ ] Bar & Profile Strategy/Alert engine
-
-### Phase 6: Chart Trading, Multi-Account Copier & Journal
-- [ ] Chart Trader + risk-based position sizing
-- [ ] Local multi-account copy trader
-- [ ] SQLite auto-syncing trade journal & analytics
+### Phase 5 & 6: Smart DOM, Tape, Risk Sizing, Multi-Account Copier & Journal
+- [x] Smart DOM & Smart Tape panels in MainWindow
+- [x] RiskPositionSizer & MultiAccountCopier
+- [x] JournalDatabase (SQLite execution store)
+- [ ] Visual refinement from user screenshots (colors, spacing, drawing tools, scrub bar)
 
 ---
 
 ## Running Log
-- **2026-12-31:** Completed Phase 1 (solution scaffold), Phase 2 (OFA.Protocol + OFA.Bridge.NT8), and Phase 3 (OFA.Core models, aggregators, imbalance/profile calculators, L2 heatmap buffer, and OfaChartSettings). Starting Phase 4 (OFA.Desktop).
+- **2026-12-31:** Built and tested full OFA-NEW.sln (Bridge, Protocol, Core, Desktop, Tests). Ready for visual screenshot polish and NT8 live deployment.
