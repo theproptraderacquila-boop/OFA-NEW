@@ -1,46 +1,59 @@
-# OFA-NEW — Build Progress & Step-by-Step Log
+# OFA-NEW — Build Progress & Resume State
 
 **Repository:** 	heproptraderacquila-boop/OFA-NEW  
-**Goal:** Clean-room Order Flow Software platform for NinjaTrader 8 (Level 2 enabled) combining a local NT8 Bridge + GPU-accelerated desktop app (Flow Trade Pro architecture) with OFA-style order-flow tools.
+**Local Project:** C:\Users\trena\Downloads\software\ofa\OFA-NEW  
+**Last Updated:** 2026-12-31  
+**Build Status:** OFA-NEW.sln builds cleanly (**0 errors**) · **9 / 9** unit tests passing
 
 ---
 
-## Step-by-Step Checklist
+## Completed Milestones
 
-### Phase 0: Environment & Tracking Setup
-- [x] Install .NET SDK (11.0.101)
-- [x] Install ilspycmd (11.3.0.10298) and ILSpyMcp.Server (1.0.1)
-- [x] Verify local NinjaTrader 8 installation (C:\Program Files\NinjaTrader 8\bin\NinjaTrader.Core.dll)
-- [x] Create PROGRESS.md in 	heproptraderacquila-boop/OFA-NEW
+### Phase 0: Environment & Tracking
+- [x] Installed .NET SDK (11.0.101), ilspycmd (11.3.0.10298), and ILSpyMcp.Server (1.0.1)
+- [x] Verified local NinjaTrader 8 DLLs (C:\Program Files\NinjaTrader 8\bin\NinjaTrader.Core.dll)
+- [x] Extracted 729 [Display] settings inventory from C:\Users\trena\Downloads\software\ofa *.cs files
 
 ### Phase 1: Solution Scaffolding
-- [x] Set up local OFA-NEW solution (OFA.Protocol, OFA.Bridge.NT8, OFA.Core, OFA.Desktop, OFA.Tests)
-- [x] Verify clean dotnet build & dotnet test
+- [x] OFA-NEW.sln with 5 projects: OFA.Protocol, OFA.Bridge.NT8, OFA.Core, OFA.Desktop, OFA.Tests
 
-### Phase 2: NinjaTrader 8 Bridge (OFA.Bridge.NT8)
-- [x] Implement OfaBridgeAddOn (AddOnBase) + LocalWebSocketServer (ws://127.0.0.1:18820/ofa-bridge/)
-- [x] Stream Level 1 ticks, Level 2 DOM depth (MarketDepth<MarketDepthRow>), and historical BarsRequest
-- [x] Implement AccountBridge & OrderRouter (submit/modify/cancel/flatten)
+### Phase 2: NinjaTrader 8 Bridge (OFA.Bridge.NT8 — 
+et48)
+- [x] OfaBridgeAddOn (AddOnBase) + LocalWebSocketServer (ws://127.0.0.1:18820/ofa-bridge/)
+- [x] MarketDataBridge (Level 1 ticks + Level 2 MarketDepth<MarketDepthRow>)
+- [x] HistoricalDataBridge (BarsRequest)
+- [x] AccountBridge & OrderRouter (submit/modify/cancel/flatten)
+- [x] Compiled binary: src\OFA.Bridge.NT8\bin\Release\net48\OFA.Bridge.NT8.dll
 
-### Phase 3: Core Order Flow Engine & OFA Bar Types (OFA.Core)
-- [x] Tick-to-bar & Bid x Ask footprint aggregator (POC, VAH/VAL, Delta, CVD, imbalances)
-- [x] Bar types (Time 1-9, Tick, Volume, Range, Renko/UniRenko, Reversal P&F, Probe & Rotation)
-- [x] Level 2 heatmap history buffer & Volume Profile engine
-- [x] OFA configurable settings (OfaChartSettings) & detectors
+### Phase 3: Core Order Flow Engine (OFA.Core — 
+et11.0)
+- [x] FootprintBar, FootprintLevel, DepthBookState, HeatmapBuffer
+- [x] BarSeriesBuilder (Time 5s–1h+, Tick, Volume, Range, Delta, Renko/UniRenko, Reversal P&F, Probe & Rotation)
+- [x] ImbalanceCalculator (diagonal 3:1 + stacked zones) & VolumeProfileCalculator (POC, VAH/VAL)
+- [x] OrderFlowAnalyzers (Absorption, Block Trades) & VwapAndCvdEngine
+- [x] OfaChartSettings & SettingsStore (JSON persistence in %AppData%\OFA-NEW\)
+- [x] RiskPositionSizer, MultiAccountCopier, & JournalDatabase (SQLite)
 
-### Phase 4: Unified GPU Chart & Drawing Tools (OFA.Desktop)
-- [x] SkiaSharp GPU chart with zoom-to-footprint transitions (Candles -> Profiles -> Footprint)
-- [x] Level 2 Heatmap layer (Slate/Thermal/Arctic palettes)
-- [x] Drawing rail + hotkeys (H, S, D, Q, Space/Home) + Demo Feed
-- [x] ChartSettingsDialog (OFA & Flow Trade Pro settings)
-
-### Phase 5 & 6: Smart DOM, Tape, Risk Sizing, Multi-Account Copier & Journal
-- [x] Smart DOM & Smart Tape panels in MainWindow
-- [x] RiskPositionSizer & MultiAccountCopier
-- [x] JournalDatabase (SQLite execution store)
-- [ ] Visual refinement from user screenshots (colors, spacing, drawing tools, scrub bar)
+### Phase 4–6: Desktop App (OFA.Desktop — 
+et11.0-windows, WPF + SkiaSharp)
+- [x] Flow Trade Pro visual shell (#0B0D12 obsidian bg, #12151E panels, #F5B942 amber active controls, #1FC7A0 bull, #E84C6F bear)
+- [x] Mark Stone Day 4 **OFA/Ninja Color Codes** (4-8.mp4) inside footprint bars:
+  - Strong Bid: #FF1744 (Red) · Strong Ask: #00C853 (Green)
+  - Weak Bid/Ask: #2196F3 (Blue) · Positive Bid: #FF40A0 (Pink/Magenta) · Neutral: #E8ECF2 (White)
+  - OFA/VCA solid green/red cluster blocks (default 65%)
+- [x] Side-by-side screenshot polish applied:
+  - Auto-tightened footprint price scale (>= 17.5px row height) + 1px row dividers + VAH/VAL labels
+  - Solid-block Depth Ladder (burgundy ask / teal bid cells with white numbers)
+  - Smooth translucent **Ember** Level 2 heatmap + bottom-left LIQUIDITY — Ember gradient legend badge
+  - Docked Session Volume Profile + amber POC pill & line + VWAP + CVD candles sub-pane + D/V footer
+  - Slimmer top/bottom chrome & **OFA Color Codes (Day 4)** tab in ChartSettingsDialog
+  - **Demo Feed** opens directly into zoomed-in Footprint view (1,200 ticks + L2 walls)
+- [x] Compiled binary: src\OFA.Desktop\bin\Release\net11.0-windows\OFA.Desktop.exe
 
 ---
 
-## Running Log
-- **2026-12-31:** Built and tested full OFA-NEW.sln (Bridge, Protocol, Core, Desktop, Tests). Ready for visual screenshot polish and NT8 live deployment.
+## Where to Resume Next
+1. Launch src\OFA.Desktop\bin\Release\net11.0-windows\OFA.Desktop.exe and click **Demo Feed** to inspect the latest layout polish.
+2. Style WPF ComboBox / TextBox controls in dark matte theme to match the rest of the Flow Trade Pro chrome.
+3. Wire interactive Drawing Rail tools (R:R Lines, Bar Volume Profile box, 50% measure, Magnet) and Timeline Scrub Bar.
+4. Run scripts\deploy-nt8-bridge.ps1 to copy OFA.Bridge.NT8.dll into Documents\NinjaTrader 8\bin\Custom and test live/replay Level 1 + Level 2 streaming.
